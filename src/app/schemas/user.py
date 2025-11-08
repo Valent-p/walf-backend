@@ -10,11 +10,11 @@ class UserBase(BaseModel):
 
 class UserCreate(UserBase):
     """Model for creating a new user. It requires a password."""
-    password: str = Field(..., max_length=8)
+    password: str = Field(..., min_length=8, max_length=16)
 
 class UserUpdate(UserBase):
     """Model for updating an existing user. The password is optional."""
-    password: Optional[str] = Field(None, max_length=8)
+    password: Optional[str] = Field(None, min_length=8, max_length=16)
 
 class UserPublic(UserBase):
     """Model for public data usage, without sensitive info. """
